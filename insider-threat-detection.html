@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Insider Threat Detection — a proposed Pakistan-focused cybersecurity service helping organizations identify unusual internal activity and investigate risks responsibly.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Insider Threat Detection | Trust. Visibility. Protection.</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #111a2e; --panel2: #151f35; --text: #f4f7ff;
+      --muted: #aab5ca; --line: rgba(183,198,225,.15); --accent: #75e0c1;
+      --accent2: #8ca8ff; --white: #fff; --max: 1160px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: auto; }
+    .top-glow { position: absolute; inset: 0 0 auto; height: 720px; pointer-events: none; background: radial-gradient(ellipse at 72% 5%, rgba(81,130,255,.18), transparent 52%), radial-gradient(ellipse at 12% 28%, rgba(62,218,177,.12), transparent 42%); z-index: -1; }
+    header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); background: rgba(11,16,32,.82); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: -.3px; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: #07151a; background: var(--accent); font-size: 19px; font-weight: 900; }
+    .brand small { display: block; color: var(--muted); font-size: 10px; letter-spacing: 1.6px; font-weight: 700; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #c5cee0; font-size: 13px; font-weight: 600; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta, .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 9px; background: var(--accent); color: #081a1b; border: 0; border-radius: 9px; padding: 12px 18px; font-size: 13px; font-weight: 800; transition: .2s; cursor: pointer; }
+    .nav-cta:hover, .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(117,224,193,.16); }
+    .menu-btn { display: none; background: none; color: var(--text); border: 1px solid var(--line); padding: 8px 11px; border-radius: 8px; cursor: pointer; }
+    .hero { padding: 104px 0 94px; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 62px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); border: 1px solid rgba(117,224,193,.25); background: rgba(117,224,193,.07); border-radius: 100px; padding: 7px 12px; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+    .pulse { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 5px rgba(117,224,193,.12); }
+    h1 { font-size: clamp(42px, 5.6vw, 68px); line-height: 1.06; letter-spacing: -3px; margin: 25px 0 22px; max-width: 690px; }
+    h1 span { color: var(--accent); }
+    .hero-copy { color: var(--muted); font-size: 16px; max-width: 590px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 32px; }
+    .btn-secondary { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 9px; padding: 11px 17px; color: var(--text); font-size: 13px; font-weight: 700; }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-note { margin-top: 24px; color: #8290aa; font-size: 11px; }
+    .visual { min-height: 420px; border: 1px solid rgba(173,192,224,.18); border-radius: 22px; background: linear-gradient(145deg, rgba(23,35,60,.96), rgba(13,22,40,.94)); padding: 22px; box-shadow: 0 30px 90px rgba(0,0,0,.28); position: relative; overflow: hidden; }
+    .visual:before { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; background: rgba(117,224,193,.10); filter: blur(55px); right: -90px; top: -100px; }
+    .window-top { display: flex; justify-content: space-between; align-items: center; color: #9caac2; font-size: 11px; padding-bottom: 18px; border-bottom: 1px solid var(--line); position: relative; }
+    .dots { display: flex; gap: 5px; } .dots i { width: 7px; height: 7px; border-radius: 50%; background: #66738b; }
+    .dash-title { margin: 23px 0 15px; font-size: 13px; font-weight: 750; }
+    .metric-row { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+    .metric { border: 1px solid var(--line); background: rgba(255,255,255,.025); padding: 14px; border-radius: 12px; }
+    .metric span { display: block; color: #8e9bb2; font-size: 10px; }
+    .metric strong { display: block; font-size: 23px; margin-top: 4px; letter-spacing: -.7px; }
+    .metric em { color: var(--accent); font-size: 10px; font-style: normal; }
+    .activity { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; padding: 15px; }
+    .activity-head { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 12px; }
+    .activity-head span:last-child { color: var(--accent); }
+    .event { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(183,198,225,.09); font-size: 10px; }
+    .event-icon { width: 27px; height: 27px; flex: 0 0 27px; border-radius: 8px; display: grid; place-items: center; background: rgba(140,168,255,.13); color: var(--accent2); }
+    .event strong { display: block; font-size: 10px; color: #e8edf8; }
+    .event small { color: #8795ad; }
+    .event .tag { margin-left: auto; color: #f2c77d; background: rgba(242,199,125,.1); padding: 4px 7px; border-radius: 5px; white-space: nowrap; }
+    .section { padding: 88px 0; }
+    .section-head { max-width: 700px; margin-bottom: 38px; }
+    .kicker { color: var(--accent); font-size: 11px; letter-spacing: 1.7px; font-weight: 800; text-transform: uppercase; }
+    h2 { font-size: clamp(29px, 3.4vw, 43px); line-height: 1.15; letter-spacing: -1.5px; margin: 12px 0 14px; }
+    .section-head p, .muted { color: var(--muted); font-size: 14px; }
+    .problem-grid, .feature-grid, .use-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; }
+    .card { border: 1px solid var(--line); background: rgba(18,28,48,.72); border-radius: 15px; padding: 23px; transition: .2s; }
+    .card:hover { transform: translateY(-4px); border-color: rgba(117,224,193,.4); }
+    .card-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; background: rgba(117,224,193,.1); color: var(--accent); font-size: 18px; margin-bottom: 18px; }
+    .card h3 { font-size: 16px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 12px; }
+    .split { display: grid; grid-template-columns: .9fr 1.1fr; gap: 65px; align-items: center; }
+    .steps { display: grid; gap: 13px; }
+    .step { display: flex; gap: 16px; border: 1px solid var(--line); background: rgba(18,28,48,.6); padding: 17px; border-radius: 12px; }
+    .step-num { flex: 0 0 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: rgba(117,224,193,.12); color: var(--accent); font-size: 12px; font-weight: 900; }
+    .step h3 { font-size: 14px; margin-bottom: 4px; } .step p { color: var(--muted); font-size: 12px; }
+    .use-card { min-height: 175px; }
+    .use-card .card-icon { margin-bottom: 12px; }
+    .why { background: linear-gradient(120deg, rgba(117,224,193,.08), rgba(140,168,255,.07)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .check-list { list-style: none; display: grid; gap: 14px; margin-top: 22px; }
+    .check-list li { display: flex; gap: 11px; color: #d6deed; font-size: 13px; }
+    .check-list b { color: var(--accent); }
+    .callout { padding: 23px; border-radius: 14px; background: rgba(9,15,29,.56); border: 1px solid var(--line); }
+    .callout h3 { font-size: 17px; margin-bottom: 10px; } .callout p { color: var(--muted); font-size: 13px; }
+    .competitors { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-top: 24px; }
+    .competitor { border: 1px solid var(--line); border-radius: 12px; padding: 17px; background: rgba(18,28,48,.5); }
+    .competitor h3 { font-size: 14px; margin-bottom: 5px; } .competitor p { color: var(--muted); font-size: 11px; }
+    .competitor a { display: inline-block; margin-top: 9px; color: var(--accent); font-size: 11px; font-weight: 700; }
+    .privacy-strip { margin-top: 22px; padding: 18px 20px; border-left: 3px solid var(--accent); background: rgba(117,224,193,.06); border-radius: 0 10px 10px 0; color: #cbd6e8; font-size: 12px; }
+    .founders { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; max-width: 760px; }
+    .founder { display: flex; gap: 15px; align-items: center; padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: rgba(18,28,48,.65); }
+    .avatar { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; color: #081a1b; background: var(--accent); font-weight: 900; }
+    .founder h3 { font-size: 13px; letter-spacing: .3px; } .founder p { color: var(--muted); font-size: 11px; }
+    .cta { text-align: center; padding: 65px 25px; border: 1px solid var(--line); border-radius: 20px; background: radial-gradient(ellipse at 50% 0%, rgba(117,224,193,.12), transparent 65%), var(--panel); }
+    .cta p { max-width: 600px; margin: 0 auto 24px; color: var(--muted); font-size: 13px; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0; color: #8390a8; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .disclaimer { color: #75839c; font-size: 10px; margin-top: 9px; max-width: 800px; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 850px) {
+      .hero, .split, .why-grid { grid-template-columns: 1fr; gap: 35px; }
+      .hero { padding-top: 75px; } .visual { max-width: 600px; width: 100%; }
+      .problem-grid, .feature-grid, .use-grid { grid-template-columns: repeat(2,1fr); }
+      .nav-links { gap: 15px; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 32px, var(--max)); }
+      .nav { min-height: 68px; } .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px; background: #0e1628; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; }
+      .nav-links.open { display: flex; } .nav-links a { padding: 7px 0; }
+      .nav-cta { display: none; }
+      .hero { padding: 64px 0; gap: 34px; } h1 { letter-spacing: -2px; }
+      .visual { min-height: auto; padding: 15px; } .section { padding: 65px 0; }
+      .problem-grid, .feature-grid, .use-grid, .competitors, .founders { grid-template-columns: 1fr; }
+      .metric strong { font-size: 20px; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+<div class="top-glow"></div>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="Insider Threat Detection home">
+      <span class="brand-mark">IT</span>
+      <span>INSIDER THREAT<small>DETECTION</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">Overview</a><a href="#how">How it works</a><a href="#solutions">Use cases</a><a href="#why">Why Pakistan</a><a href="#team">Founders</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Explore the concept ↗</a>
+  </div>
+</header>
+
+<main id="home">
+  <section class="container hero">
+    <div class="reveal">
+      <div class="eyebrow"><span class="pulse"></span> A cybersecurity startup concept</div>
+      <h1>Protect what matters.<br><span>See risks from within.</span></h1>
+      <p class="hero-copy">Insider Threat Detection is a proposed security service designed to help organizations identify unusual internal activity, investigate potential risks, and protect sensitive information — while respecting employee privacy.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#about">Discover our vision <span>→</span></a>
+        <a class="btn-secondary" href="#how">See how it works</a>
+      </div>
+      <p class="hero-note">Designed with organizations in Pakistan in mind · Human-reviewed alerts · Privacy-conscious approach</p>
+    </div>
+    <div class="visual reveal" aria-label="Illustrative security dashboard concept">
+      <div class="window-top"><span class="dots"><i></i><i></i><i></i></span><span>CONCEPT DASHBOARD / PREVIEW</span><span>● DEMO</span></div>
+      <div class="dash-title">Organization risk overview</div>
+      <div class="metric-row">
+        <div class="metric"><span>Activity signals</span><strong>1,284</strong><em>Illustrative data</em></div>
+        <div class="metric"><span>Items for review</span><strong>06</strong><em>Human review required</em></div>
+      </div>
+      <div class="activity">
+        <div class="activity-head"><strong>Example risk signals</strong><span>● Monitoring concept</span></div>
+        <div class="event"><span class="event-icon">↗</span><div><strong>Unusual bulk file access</strong><small>Activity differs from normal pattern</small></div><span class="tag">Review</span></div>
+        <div class="event"><span class="event-icon">⌁</span><div><strong>Access outside usual hours</strong><small>Check context and approved schedule</small></div><span class="tag">Review</span></div>
+        <div class="event"><span class="event-icon">⇧</span><div><strong>Unexpected data transfer</strong><small>Verify policy and business purpose</small></div><span class="tag">Review</span></div>
+      </div>
+      <p style="font-size:10px;color:#74839c;margin-top:12px;">Illustrative interface only — not a live monitoring system.</p>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="kicker">01 / The overview</div>
+        <h2>What is an insider threat?</h2>
+        <p>An insider threat is a risk that comes from someone who has legitimate access to an organization's systems or information. It may involve intentional misuse, careless handling of data, or a compromised account being used by someone else.</p>
+      </div>
+      <div class="problem-grid">
+        <article class="card reveal"><div class="card-icon">▤</div><h3>Data leakage</h3><p>Sensitive files or customer information may be shared, copied, or transferred without proper authorization.</p></article>
+        <article class="card reveal"><div class="card-icon">⌁</div><h3>Unusual access</h3><p>An account may access systems, records, or large volumes of information outside its normal work pattern.</p></article>
+        <article class="card reveal"><div class="card-icon">◈</div><h3>Misuse or mistakes</h3><p>Employees may unintentionally violate security policies, or a trusted account may be misused after compromise.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" style="background:rgba(255,255,255,.018);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="container split">
+      <div class="section-head reveal">
+        <div class="kicker">02 / Our proposed service</div>
+        <h2>From activity signals to informed decisions.</h2>
+        <p>Our proposed software will help an organization's authorized security team spot activity that may deserve attention. It will organize signals into understandable alerts so the right people can review them and decide what to do next.</p>
+        <div class="privacy-strip">The system is intended to support HR and cybersecurity teams — not automatically label an employee as guilty or make disciplinary decisions.</div>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="step-num">01</div><div><h3>Collect authorized security signals</h3><p>Use approved system logs and activity records, according to the organization's policies and permissions.</p></div></div>
+        <div class="step reveal"><div class="step-num">02</div><div><h3>Identify unusual patterns</h3><p>Compare activity with defined security rules and normal usage patterns to flag anomalies for review.</p></div></div>
+        <div class="step reveal"><div class="step-num">03</div><div><h3>Generate a risk alert</h3><p>Provide a clear summary of the event, its context, and why it may need attention.</p></div></div>
+        <div class="step reveal"><div class="step-num">04</div><div><h3>Notify authorized teams</h3><p>Share alerts with designated security personnel and, where appropriate, HR for a fair investigation.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="solutions">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="kicker">03 / Where it can help</div>
+        <h2>One security need. Many environments.</h2>
+        <p>Any organization that manages valuable information and grants staff access to digital systems can benefit from a structured insider-risk process.</p>
+      </div>
+      <div class="use-grid">
+        <article class="card use-card reveal"><div class="card-icon">▦</div><h3>Banks & financial services</h3><p>Help review unusual access to financial records, customer data, and sensitive internal systems.</p></article>
+        <article class="card use-card reveal"><div class="card-icon">✚</div><h3>Hospitals & healthcare</h3><p>Support responsible oversight of access to patient records and confidential health information.</p></article>
+        <article class="card use-card reveal"><div class="card-icon">⌂</div><h3>Universities & schools</h3><p>Help protect student records, research data, examination material, and institutional accounts.</p></article>
+        <article class="card use-card reveal"><div class="card-icon">▣</div><h3>Government departments</h3><p>Strengthen visibility around access to official documents and sensitive departmental information.</p></article>
+        <article class="card use-card reveal"><div class="card-icon">⌘</div><h3>Software houses & IT firms</h3><p>Help safeguard source code, intellectual property, credentials, and client project data.</p></article>
+        <article class="card use-card reveal"><div class="card-icon">▤</div><h3>Corporate organizations</h3><p>Support internal security reviews across HR, operations, sales, and other business departments.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section why" id="why">
+    <div class="container why-grid">
+      <div class="reveal">
+        <div class="kicker">04 / Why Pakistan?</div>
+        <h2>Build with local organizations in mind.</h2>
+        <p class="muted">As more Pakistani organizations rely on digital records, cloud platforms, online services, and connected workplaces, protecting information from internal as well as external risks becomes increasingly important.</p>
+        <ul class="check-list">
+          <li><b>✓</b><span>Support organizations that may not have a dedicated insider-risk team.</span></li>
+          <li><b>✓</b><span>Explore cost-conscious deployment options suitable for local budgets.</span></li>
+          <li><b>✓</b><span>Offer practical onboarding, configuration, and support for local teams.</span></li>
+          <li><b>✓</b><span>Adapt policies to each organization's workflow, access rules, and privacy requirements.</span></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="callout">
+          <h3>Do alternatives already exist?</h3>
+          <p>Yes. International products such as Microsoft Purview Insider Risk Management and Teramind already offer insider-risk or employee-activity security capabilities. A Teramind distribution/partner listing has also been published in Pakistan. This means the opportunity is not to claim that no solution exists — it is to explore whether local organizations need a more accessible, appropriately priced, configurable service with hands-on support.</p>
+        </div>
+        <div class="competitors">
+          <div class="competitor"><h3>Microsoft Purview</h3><p>Insider-risk policies, activity signals, investigation workflows, and privacy controls within Microsoft's ecosystem.</p><a href="https://learn.microsoft.com/en-us/purview/insider-risk-management-solution-overview" target="_blank" rel="noopener">Official overview ↗</a></div>
+          <div class="competitor"><h3>Teramind</h3><p>Insider-risk management, user activity analytics, and data-loss prevention capabilities.</p><a href="https://www.teramind.co/" target="_blank" rel="noopener">Official website ↗</a></div>
+        </div>
+        <p style="font-size:10px;color:#8290a8;margin-top:12px;">These are examples, not an exhaustive competitor analysis. Product features and availability depend on licensing and configuration.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="kicker">05 / Planned capabilities</div>
+        <h2>What we aim to develop.</h2>
+        <p>The following capabilities describe our intended product direction. They are proposed features, not claims that a working product is already deployed.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="card reveal"><div class="card-icon">◎</div><h3>Behavior anomaly detection</h3><p>Highlight activity that differs from established patterns or approved policies.</p></article>
+        <article class="card reveal"><div class="card-icon">⚑</div><h3>Risk-based alerts</h3><p>Group events by severity and context to help teams prioritize their review.</p></article>
+        <article class="card reveal"><div class="card-icon">▤</div><h3>Centralized reporting</h3><p>Present understandable activity summaries and investigation timelines.</p></article>
+        <article class="card reveal"><div class="card-icon">♧</div><h3>Privacy controls</h3><p>Use role-based access, limited data collection, and auditable review processes.</p></article>
+        <article class="card reveal"><div class="card-icon">↗</div><h3>Team notifications</h3><p>Route relevant alerts to authorized security and HR personnel.</p></article>
+        <article class="card reveal"><div class="card-icon">⚙</div><h3>Organization-specific policies</h3><p>Configure detection rules around business needs, approved access, and internal policies.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team" style="padding-top:55px;">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="kicker">06 / The team</div>
+        <h2>Meet the founders.</h2>
+        <p>Two cybersecurity students working on a service concept focused on strengthening organizational security from within.</p>
+      </div>
+      <div class="founders">
+        <div class="founder reveal"><div class="avatar">MU</div><div><h3>MUHAMMAD UMAR ZAIB</h3><p>Co-Founder</p></div></div>
+        <div class="founder reveal"><div class="avatar">TS</div><div><h3>TALHA SAMI</h3><p>Co-Founder</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" style="padding-top:20px;">
+    <div class="container">
+      <div class="cta reveal">
+        <div class="kicker">Let's strengthen internal security</div>
+        <h2>Better visibility. More informed response.</h2>
+        <p>Our vision is to help Pakistani organizations recognize potential insider risks early, investigate fairly, and protect the information entrusted to them.</p>
+        <a class="btn-primary" href="mailto:hello@insiderthreatdetection.pk?subject=Insider%20Threat%20Detection%20-%20Startup%20Inquiry">Discuss the startup ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner"><span>© <span id="year"></span> Insider Threat Detection. All rights reserved.</span><span>Built around security, accountability & privacy.</span></div>
+    <p class="disclaimer">This website introduces an early-stage startup concept. Product capabilities are proposed and may change during development. The sample dashboard contains illustrative data only. Any future monitoring service should operate with proper authorization, transparency, data minimization, and applicable laws and organizational policies. Alerts should be reviewed by authorized humans before action is taken.</p>
+  </div>
+</footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
